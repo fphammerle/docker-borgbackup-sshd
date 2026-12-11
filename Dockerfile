@@ -1,4 +1,4 @@
-FROM docker.io/alpine:3.24.4
+FROM docker.io/alpine:3.25.0
 
 # https://www.borgbackup.org/releases/
 # https://git.alpinelinux.org/aports/log/community/borgbackup?h=3.24-stable
