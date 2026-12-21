@@ -8,6 +8,8 @@
   concrete (e.g. a mandatory check before acting) instead of just restating it.
 - When writing or updating `AGENTS.md`, only add information that isn't already obvious from the
   repository itself (e.g. Git LFS tracking is visible in `.gitattributes` and marked on GitHub).
+  In particular, do not duplicate values defined in configuration files (e.g. the supported Python
+  versions in the CI matrix), as copies become outdated; reference the file instead.
 
 ## Chat replies
 
@@ -34,6 +36,12 @@
   the **relevant changes** of the new version in the body, taken from the upstream changelog
   linked in the comments above the version `ARG` (e.g. security fixes, behaviour changes of
   `borg serve` / `sshd`).
+  - "Relevant" means relevant to **how this project uses the package**: before listing a change,
+    check it against the project's actual configuration and usage (e.g. `sshd_config`,
+    `entrypoint.sh`, `Dockerfile`, `docker-compose.yml`) and leave out changes that only affect
+    features, roles, modes or options the project doesn't use — even security fixes with a CVE /
+    advisory id. Keep changes to what it does use, including defaults and infrastructure it relies
+    on implicitly (e.g. default algorithms, protocol requirements).
 - Never justify a package version update with the old pinned version no longer being installable
   or the build failing because of it (e.g. "so the pinned version can no longer be installed") —
   pins are intentional and breaking when the distribution moves on is their whole point. Keep the
@@ -98,10 +106,10 @@
 
 ## CI failures
 
-- Fix CI failures automatically, iterating until all checks are green — no need to ask first.
+- Fix CI failures automatically, without asking first, and iterate until all checks pass.
 - After a fix for a failing build is merged into the default branch, **automatically** comment the
   Dependabot rebase command on each of Dependabot's open pull requests (without being asked), so
-  their checks re-run on top of the fix instead of staying red. Follow the mandatory steps in
+  their checks run again on top of the fix instead of continuing to fail. Follow the mandatory steps in
   "GitHub comments that @-mention a bot" below.
 
 ## Files synced with other repositories
