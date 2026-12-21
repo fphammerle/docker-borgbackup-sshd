@@ -2,7 +2,6 @@
 
 set -eu
 
-# sync with https://github.com/fphammerle/docker-gitolite/blob/master/entrypoint.sh
 if [ ! -f "$SSHD_HOST_KEYS_DIR/rsa" ]; then
     ssh-keygen -t rsa -b 4096 -N '' -f "$SSHD_HOST_KEYS_DIR/rsa"
 fi
