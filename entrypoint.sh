@@ -8,6 +8,9 @@ fi
 if [ ! -f "$SSHD_HOST_KEYS_DIR/ed25519" ]; then
     ssh-keygen -t ed25519 -N '' -f "$SSHD_HOST_KEYS_DIR/ed25519"
 fi
+if [ ! -f "$SSHD_HOST_KEYS_DIR/mldsa44-ed25519" ]; then
+    ssh-keygen -t mldsa44-ed25519 -N '' -f "$SSHD_HOST_KEYS_DIR/mldsa44-ed25519"
+fi
 unset SSHD_HOST_KEYS_DIR
 
 authorize_key() {
