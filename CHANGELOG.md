@@ -5,12 +5,20 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+### Added
+- `sshd`: post-quantum hybrid host key `ssh-mldsa44-ed25519`
+  (generated automatically, in addition to the existing `ed25519` & `rsa` host keys)
+
 ### Changed
 - `sshd`: no longer accept RSA keys < 2048 bits for authentication
 - `sshd`: terminate session if client does not respond to keep alive requests
   for 5 minutes
-- `sshd`: prefer post-quantum hybrid key exchange algorithms
-  `sntrup761x25519-sha512` & `mlkem768x25519-sha256`
+- `sshd`: prefer post-quantum hybrid key exchange algorithm `mlkem768x25519-sha256`
+
+### Removed
+- `sshd`: disabled key exchange algorithms without post-quantum protection
+  (`curve25519-sha256` & `diffie-hellman-group*`; OpenSSH clients need version >= 8.5)
+- `sshd`: disabled compression
 
 ## [1.0.0] - 2022-11-04
 ### Added
